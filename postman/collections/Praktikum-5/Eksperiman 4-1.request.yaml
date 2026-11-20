@@ -1,0 +1,19 @@
+$kind: graphql-request
+name: Eksperiman 4
+url: http://localhost:3000/graphql
+query: |
+  mutation UpdateDestination {
+      updateDestination(id: "6", name: "Kampung Nelayan") {
+          id
+          name
+      }
+  }
+variables: ""
+headers:
+  x-api-key: "{{api_key}}"
+settings: {}
+auth:
+  type: bearer
+schema:
+  source: auto
+order: 27000

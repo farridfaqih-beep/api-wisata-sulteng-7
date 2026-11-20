@@ -1,0 +1,21 @@
+$kind: graphql-request
+name: New Request
+url: http://localhost:3000/graphql
+query: |
+  mutation CreateDestination {
+      createDestination(name: "Pulau Kadidiri", category: "bahari", regionId: "4") {
+          id
+          name
+      }
+  }
+variables: ""
+headers:
+  x-api-key: sulteng-mobile-7f3a9c21
+settings: {}
+auth:
+  type: inherit
+  credentials:
+    id: bedd9066-0bb7-4153-b849-c5ef33bfd640
+schema:
+  source: auto
+order: 13000

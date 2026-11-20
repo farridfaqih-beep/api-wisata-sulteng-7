@@ -1,0 +1,16 @@
+$kind: http-request
+name: Eksperimen 3
+url: "{{localurl}}/login"
+method: POST
+headers:
+  x-api-key: "{{api_key}}"
+body:
+  type: json
+  content: "{\r
+
+    \  \"username\": \"F5512510007\",\r
+
+    \  \"password\": \"fariidfaqih\"\r
+
+    }"
+order: 24826

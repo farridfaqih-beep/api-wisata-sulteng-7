@@ -1,0 +1,14 @@
+$kind: http-request
+name: New Request
+url: http://localhost:3000/destinations/6
+method: DELETE
+headers:
+  x-api-key: sulteng-mobile-7f3a9c21
+body:
+  type: json
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: palsu
+order: 10000

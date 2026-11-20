@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{localurl}}/me"
+method: GET
+headers:
+  x-api-key: "{{api_key}}"
+auth:
+  type: bearer
+order: 23000

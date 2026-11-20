@@ -1,0 +1,11 @@
+$kind: http-request
+name: Eksperimen 2
+url: "{{localurl}}/me"
+method: GET
+headers:
+  x-api-key: "{{api_key}}"
+auth:
+  type: bearer
+  credentials:
+    token: token-palsu-12345
+order: 22000

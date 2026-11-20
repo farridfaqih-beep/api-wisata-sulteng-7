@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://localhost:3000/destinations
+method: POST
+headers:
+  x-api-key: "{{api_key}}"
+body:
+  type: json
+  content: '{ "name": "Kampung Nelayan", "category": "alam", "regionId": 1 }'
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_00wa}}"
+order: 18000

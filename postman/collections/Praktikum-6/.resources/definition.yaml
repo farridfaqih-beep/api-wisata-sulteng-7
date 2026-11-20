@@ -1,0 +1,30 @@
+$kind: collection
+variables:
+  - key: api_key
+    value: ""
+    disabled: false
+  - key: localurl
+    value: ""
+    disabled: false
+  - key: json_web_token_13st
+    secret: true
+    disabled: false
+  - key: json_web_token_1ad9
+    secret: true
+    disabled: false
+  - key: json_web_token_00wa
+    secret: true
+    disabled: false
+  - key: json_web_token_02p9
+    secret: true
+    disabled: false
+  - key: json_web_token_1ciq
+    secret: true
+    disabled: false
+  - key: json_web_token_1e7z
+    secret: true
+    disabled: false
+auth:
+  - id: bedd9066-0bb7-4153-b849-c5ef33bfd640
+    type: noauth
+    name: No Auth

@@ -1,0 +1,10 @@
+$kind: http-request
+url: http://localhost:3000/destinations
+method: GET
+headers:
+  "": ""
+auth:
+  type: inherit
+  credentials:
+    id: bedd9066-0bb7-4153-b849-c5ef33bfd640
+order: 1000

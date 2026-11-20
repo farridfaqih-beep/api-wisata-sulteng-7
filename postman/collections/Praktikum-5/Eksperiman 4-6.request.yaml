@@ -1,0 +1,18 @@
+$kind: graphql-request
+name: Eksperiman 4
+url: http://localhost:3000/graphql
+query: |
+  mutation DeleteDestination {
+      deleteDestination(id: "6")
+  }
+variables: ""
+headers:
+  x-api-key: "{{api_key}}"
+settings: {}
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_1ciq}}"
+schema:
+  source: auto
+order: 32000

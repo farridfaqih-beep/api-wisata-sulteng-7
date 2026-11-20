@@ -1,0 +1,20 @@
+$kind: graphql-request
+name: New Request
+url: http://localhost:3000/graphql
+query: |
+  query Destinations {
+      destinations {
+          name
+      }
+  }
+variables: ""
+headers:
+  x-api-key: sulteng-mobile-7f3a9c21
+settings: {}
+auth:
+  type: bearer
+  credentials:
+    token: ""
+schema:
+  source: auto
+order: 12000

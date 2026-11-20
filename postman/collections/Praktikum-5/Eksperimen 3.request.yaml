@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{localurl}}/login"
+method: POST
+headers:
+  x-api-key: "{{api_key}}"
+body:
+  type: json
+  content: "{\r
+
+    \  \"username\": \"Faqih\",\r
+
+    \  \"password\": \"Faqih1234\"\r
+
+    }"
+order: 25000

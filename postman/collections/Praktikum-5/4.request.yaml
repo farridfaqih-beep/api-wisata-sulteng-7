@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://localhost:3000/login
+method: POST
+headers:
+  x-api-key: sulteng-mobile-7f3a9c21
+body:
+  type: json
+  content: '{ "username": "editor", "password": "palu2026" }'
+auth:
+  type: inherit
+  credentials:
+    id: bedd9066-0bb7-4153-b849-c5ef33bfd640
+order: 4000

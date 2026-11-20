@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://localhost:3000/login
+method: POST
+headers:
+  x-api-key: "{{api_key}}"
+body:
+  type: json
+  content: '{ "username": "Faqih", "password": "faqih123" }'
+auth:
+  type: bearer
+  credentials:
+    token: ""
+order: 16000
