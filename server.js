@@ -417,7 +417,8 @@ const schema = buildSchema(`
     }
     type Weather {
         temperature: Float
-        windSpeed: Float
+        windSpeed: Float @deprecated(reason: "Gunakan windSpeedKmh sebagai penggantinya")
+        windSpeedKmh: Float
         time: String
     }
     type Query {
@@ -454,6 +455,7 @@ async function ambilCuaca(region) {
     return {
         temperature: hasil.current.temperature_2m,
         windSpeed: hasil.current.wind_speed_10m,
+        windSpeedKmh: hasil.current.wind_speed_10m, // <-- Tambahkan baris ini juga
         time: hasil.current.time
     };
 }
