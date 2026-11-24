@@ -1,0 +1,15 @@
+$kind: http-request
+name: Menggunakan Nama Lama
+url: http://localhost:3000/graphql
+method: POST
+headers:
+  x-api-key: sulteng-web-b84d1e06
+body:
+  type: json
+  content: "{\r
+
+    \    \"query\": \"query { destination(id: 1) { name region { name weather {
+    windSpeed } } } }\"\r
+
+    }"
+order: 1000

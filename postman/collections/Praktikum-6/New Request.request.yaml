@@ -1,4 +1,9 @@
 $kind: http-request
-url: ""
-method: GET
-order: 1000
+url: http://localhost:3000/login
+method: POST
+headers:
+  x-api-key: sulteng-web-b84d1e06
+body:
+  type: json
+  content: "{ \"username\": \"editor\", \"password\": \"kaledo2026\" }\r\n"
+order: 13000

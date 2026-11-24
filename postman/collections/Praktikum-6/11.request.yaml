@@ -1,0 +1,8 @@
+$kind: graphql-request
+url: http://localhost:3000/graphql
+query: "query { destinations { name } } \r\n"
+variables: ""
+headers:
+  x-api-key: sulteng-web-b84d1e06
+settings: {}
+order: 25000

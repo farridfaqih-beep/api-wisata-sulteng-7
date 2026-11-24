@@ -24,6 +24,18 @@ variables:
   - key: json_web_token_1e7z
     secret: true
     disabled: false
+  - key: json_web_token_0u0r
+    secret: true
+    disabled: false
+  - key: json_web_token_16vo
+    secret: true
+    disabled: false
+  - key: json_web_token_0799
+    secret: true
+    disabled: false
+  - key: json_web_token_059d
+    secret: true
+    disabled: false
 auth:
   - id: bedd9066-0bb7-4153-b849-c5ef33bfd640
     type: noauth

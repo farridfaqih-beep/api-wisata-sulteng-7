@@ -1,0 +1,8 @@
+$kind: http-request
+url: http://localhost:3000/v2/destinations?regionId=3
+method: GET
+headers:
+  x-api-key: sulteng-web-b84d1e06
+queryParams:
+  regionId: "3"
+order: 1000

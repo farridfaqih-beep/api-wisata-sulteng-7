@@ -1,0 +1,14 @@
+$kind: http-request
+name: New Request
+url: http://localhost:3000/v1/destinations
+method: POST
+headers:
+  x-api-key: sulteng-web-b84d1e06
+body:
+  type: json
+  content: '{ "name": "Air Terjun Wera", "region": "Sigi", "category": "alam" } '
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0u0r}}"
+order: 11000

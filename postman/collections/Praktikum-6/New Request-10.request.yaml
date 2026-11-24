@@ -1,0 +1,7 @@
+$kind: http-request
+name: New Request
+url: http://localhost:3000/v2/destinations/1
+method: GET
+headers:
+  x-api-key: sulteng-web-b84d1e06
+order: 3000
