@@ -1,0 +1,29 @@
+$kind: http-request
+url: "{{localurl}}/v2/destinations"
+method: POST
+body:
+  type: json
+  content: '{ "category": "alam", "regionId": 5 }'
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0vxq}}"
+scripts:
+  - type: afterResponse
+    code: "pm.test('Status 400 karena field name tidak ada', function () {\r
+
+      \  pm.response.to.have.status(400);\r
+
+      });\r
+
+      pm.test('Body memuat field error yang menyebut name', function () {\r
+
+      \  const data = pm.response.json();\r
+
+      \  pm.expect(data).to.have.property('error');\r
+
+      \  pm.expect(data.error).to.include('name');\r
+
+      });"
+    language: text/javascript
+order: 10000

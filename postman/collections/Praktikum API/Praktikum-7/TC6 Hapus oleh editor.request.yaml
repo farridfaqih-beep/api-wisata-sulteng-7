@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{localurl}}/v2/destinations/{{id_baru}}"
+method: DELETE
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0vxq}}"
+scripts:
+  - type: afterResponse
+    code: "pm.test('Status 403 karena editor tidak berhak menghapus', function () { \r
+
+      \  pm.response.to.have.status(403); \r
+
+      });"
+    language: text/javascript
+order: 6000

@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{localurl}}/v2/destinations"
+method: POST
+body:
+  type: json
+  content: '{ "name": "Air Terjun Wera", "category": "alam", "regionId": 5 } '
+scripts:
+  - type: afterResponse
+    code: "pm.test('Status 401 karena belum login', function () { \r
+
+      \  pm.response.to.have.status(401); \r
+
+      });"
+    language: text/javascript
+order: 3592

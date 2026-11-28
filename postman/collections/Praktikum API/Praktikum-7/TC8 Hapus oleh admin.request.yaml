@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{localurl}}/v2/destinations/{{id_baru}}"
+method: DELETE
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_19hz}}"
+scripts:
+  - type: afterResponse
+    code: "pm.test('Status 204 dan body kosong', function () { \r
+
+      \  pm.response.to.have.status(204); \r
+
+      \  pm.expect(pm.response.text()).to.eql(''); \r
+
+      }); "
+    language: text/javascript
+order: 8000

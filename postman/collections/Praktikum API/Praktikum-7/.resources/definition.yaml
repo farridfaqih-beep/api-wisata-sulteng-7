@@ -1,0 +1,12 @@
+$kind: collection
+scripts:
+  - type: http:beforeRequest
+    code: "pm.request.headers.add({ \r
+
+      \  key: 'x-api-key', \r
+
+      \  value: pm.collectionVariables.get('api_key') \r
+
+      }); "
+    language: text/javascript
+order: 5000

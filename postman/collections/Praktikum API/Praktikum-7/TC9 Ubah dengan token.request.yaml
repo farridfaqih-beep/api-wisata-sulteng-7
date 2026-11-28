@@ -1,0 +1,41 @@
+$kind: http-request
+url: "{{localurl}}//v2/destinations/{{id_baru}}"
+method: PUT
+headers:
+  x-api-version: "2"
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"Air Terjun Wera (Diperbarui)\",\r
+
+    \  \"category\": \"alam\",\r
+
+    \  \"regionId\": 5\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0vxq}}"
+scripts:
+  - type: afterResponse
+    code: "pm.test('Status 200', function () {\r
+
+      \  pm.response.to.have.status(200);\r
+
+      });\r
+
+      pm.test('Data berubah sesuai kiriman dan id tetap', function () {\r
+
+      \  const data = pm.response.json();\r
+
+      \  pm.expect(data.id).to.eql(Number(pm.collectionVariables.get('id_baru')));\r
+
+      \  pm.expect(data.name).to.eql('Air Terjun Wera (Diperbarui)');\r
+
+      \  pm.expect(data.regionId).to.eql(5);\r
+
+      });"
+    language: text/javascript
+order: 3753
