@@ -402,6 +402,23 @@ async function tanganiMe(req, res) {
     });
 }
 
+// Eksperimen 3 (Praktikum 7): Endpoint publik GET /openapi.yaml (tanpa API key)
+async function tanganiOpenApi(req, res) {
+    if (req.method !== 'GET') {
+        res.setHeader('Allow', 'GET');
+        return kirimError(res, 405, `Method ${req.method} tidak didukung pada endpoint ini`);
+    }
+
+    const filePath = path.join(__dirname, 'openapi.yaml');
+    const isiYaml = await fs.readFile(filePath, 'utf8');
+
+    res.writeHead(200, {
+        'Content-Type': 'application/yaml; charset=utf-8',
+        'Content-Length': Buffer.byteLength(isiYaml)
+    });
+    res.end(isiYaml);
+}
+
 // ---------- graphql: schema ----------
 const schema = buildSchema(`
     type Destination {
@@ -455,7 +472,7 @@ async function ambilCuaca(region) {
     return {
         temperature: hasil.current.temperature_2m,
         windSpeed: hasil.current.wind_speed_10m,
-        windSpeedKmh: hasil.current.wind_speed_10m, // <-- Tambahkan baris ini juga
+        windSpeedKmh: hasil.current.wind_speed_10m,
         time: hasil.current.time
     };
 }
@@ -585,6 +602,11 @@ async function tanganiGraphQL(req, res) {
 async function router(req, res) { 
   const url = new URL(req.url, 'http://localhost'); 
   const segmen = url.pathname.split('/').filter(Boolean); 
+
+  // Endpoint publik tanpa API key
+  if (segmen[0] === 'openapi.yaml' && segmen.length === 1) {
+    return tanganiOpenApi(req, res);
+  }
   
   const aplikasi = await periksaApiKey(req); 
   console.log(`  aplikasi: ${aplikasi.client}`); 
