@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{localurl}}/v2/regions"
+method: GET
+headers:
+  x-api-version: "2"
+scripts:
+  - type: afterResponse
+    code: "pm.test('Status 200', function () {\r
+
+      \  pm.response.to.have.status(200);\r
+
+      });\r
+
+      pm.test('Body array region dengan field lengkap', function () {\r
+
+      \  const data = pm.response.json();\r
+
+      \  pm.expect(data).to.be.an('array').that.is.not.empty;\r
+
+      \  pm.expect(data[0]).to.have.all.keys('id', 'name', 'latitude', 'longitude');\r
+
+      });"
+    language: text/javascript
+order: 12000

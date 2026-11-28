@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{localurl}}/login"
+method: POST
+body:
+  type: json
+  content: "{ \"username\": \"admin\", \"password\": \"tadulako2026\" } \r\n"
+scripts:
+  - type: afterResponse
+    code: "pm.test('Status 200', function () { \r
+
+      \  pm.response.to.have.status(200); \r
+
+      });\r
+
+      \r
+
+      pm.test('Token admin disimpan', function () { \r
+
+      \  pm.collectionVariables.set('token_admin', pm.response.json().token); \r
+
+      });"
+    language: text/javascript
+order: 7000

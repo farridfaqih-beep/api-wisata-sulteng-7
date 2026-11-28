@@ -1,0 +1,35 @@
+$kind: http-request
+url: "{{localurl}}/v2/destinations"
+method: POST
+body:
+  type: json
+  content: '{ "name": "Air Terjun Wera", "category": "alam", "regionId": 5 } '
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0vxq}}"
+scripts:
+  - type: afterResponse
+    code: "pm.test('Status 201 dan ada header Location', function () { \r
+
+      \  pm.response.to.have.status(201); \r
+
+      \  pm.response.to.have.header('Location'); \r
+
+      }); \r
+
+      \r
+
+      pm.test('Data tersimpan sesuai kiriman, lalu id disimpan', function () { \r
+
+      \  const data = pm.response.json(); \r
+
+      \  pm.expect(data.name).to.eql('Air Terjun Wera'); \r
+
+      \  pm.expect(data.regionId).to.eql(5); \r
+
+      \  pm.collectionVariables.set('id_baru', data.id); \r
+
+      }); "
+    language: text/javascript
+order: 3609

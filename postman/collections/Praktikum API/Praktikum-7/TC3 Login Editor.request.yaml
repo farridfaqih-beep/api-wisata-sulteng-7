@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{localurl}}/login"
+method: POST
+body:
+  type: json
+  content: '{ "username": "editor", "password": "kaledo2026" }'
+scripts:
+  - type: afterResponse
+    code: "pm.test('Status 200', function () { \r
+
+      \  pm.response.to.have.status(200); \r
+
+      }); \r
+
+      pm.test('Response memuat token, lalu token disimpan', function () { \r
+
+      \  const data = pm.response.json(); \r
+
+      \  pm.expect(data.token).to.be.a('string'); \r
+
+      \  pm.collectionVariables.set('token_editor', data.token); \r
+
+      }); "
+    language: text/javascript
+order: 3548
